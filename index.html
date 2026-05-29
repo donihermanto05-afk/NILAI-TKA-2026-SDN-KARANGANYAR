@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hasil Tes Kemampuan Akademik 2026</title>
+    <!-- Font-Awesome untuk Ikon Vektor Stabil -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f0f7ff;
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-bottom: 90px; /* Jarak aman untuk bottom navbar */
+        }
+
+        /* --- MOBILE FIRST CONTAINER --- */
+        .container-mobile {
+            width: 100%;
+            max-width: 440px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* --- MATERIAL 3 EXPRESSIVE GLASS COMPONENT --- */
+        .m3-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+        }
+
+        /* --- HEADER APPLICATION --- */
+        .app-header {
+            text-align: center;
+            margin-bottom: 5px;
+            margin-top: 10px;
+        }
+        .app-header h1 {
+            font-size: 1.4rem;
+            color: #0f172a;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+        }
+        .app-header p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 6px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- NAVIGASI LAMAN (PAGE MANAGEMENT) --- */
+        .page {
+            display: none;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .page.active {
+            display: flex;
+        }
+
+        /* --- BOTTOM NAVBAR --- */
+        .bottom-navbar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 440px;
+            height: 68px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.8);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 999;
+            box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.04);
+            border-radius: 24px 24px 0 0;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            width: 40%;
+            height: 100%;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            gap: 4px;
+        }
+        .nav-item i {
+            font-size: 1.3rem;
+            transition: transform 0.25s ease;
+        }
+        .nav-item.active {
+            color: #2563eb;
+        }
+        .nav-item.active i {
+            transform: translateY(-4px) scale(1.1);
+        }
+
+        /* --- STYLE LAMAN: HOME (STATISTIK ANONIM) --- */
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+        .grid-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .stat-box {
+            background: rgba(37, 99, 235, 0.04);
+            border: 1px solid rgba(37, 99, 235, 0.08);
+            border-radius: 18px;
+            padding: 16px 12px;
+            text-align: center;
+        }
+        .stat-box .label {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .stat-box .value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #2563eb;
+        }
+        
+        /* Custom Progress Bars */
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .subject-block h4 {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: #334155;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .bar-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #475569;
+        }
+        .bar-track {
+            width: 100%;
+            height: 9px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bg-baik { background: #10b981; }
+        .bg-memadai { background: #3b82f6; }
+        .bg-kurang { background: #f59e0b; }
+
+        /* --- STYLE LAMAN: NILAIKU (PENCARIAN) --- */
+        .search-box {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .input-wrapper {
+            position: relative;
+        }
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+        .input-nisn {
+            width: 100%;
+            padding: 16px 16px 16px 48px;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            outline: none;
+            transition: all 0.25s ease;
+            color: #0f172a;
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .input-nisn:focus {
+            border-color: #2563eb;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        }
+        .btn-search {
+            width: 100%;
+            padding: 16px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+        }
+        .btn-search:active {
+            background: #1d4ed8;
+            transform: scale(0.98);
+        }
+
+        /* --- DRAMATIC LOADING SPINNER --- */
+        .loading-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            gap: 16px;
+        }
+        .spinner {
+            width: 44px;
+            height: 44px;
+            border: 4px solid rgba(37, 99, 235, 0.1);
+            border-left-color: #2563eb;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+        .loading-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #2563eb;
+            animation: pulse 1.2s infinite ease-in-out;
+            letter-spacing: 0.2px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+        /* --- RESULT CARDS SYSTEM (SURPRISE BOUNCE ANIMATION) --- */
+        .result-wrapper {
+            display: none;
+        }
+        .result-card {
+            animation: surpriseBounce 0.65s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        @keyframes surpriseBounce {
+            0% { transform: scale(0.4); opacity: 0; }
+            50% { transform: scale(1.04); opacity: 0.8; }
+            75% { transform: scale(0.96); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* CARD SKIN 1: JUARA 1 */
+        .rank-gold {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%) !important;
+            border: 3px solid #34d399 !important;
+            box-shadow: 0 12px 32px rgba(52, 211, 153, 0.3) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .rank-gold::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -60%; width: 30%; height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(30deg);
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { left: -60%; }
+            100% { left: 140%; }
+        }
+
+        /* CARD SKIN 2: JUARA 2 */
+        .rank-silver {
+            background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%) !important;
+            border: 3px solid #60a5fa !important;
+            box-shadow: 0 12px 32px rgba(96, 165, 250, 0.3) !important;
+        }
+
+        /* CARD SKIN 3: JUARA 3 */
+        .rank-bronze {
+            background: linear-gradient(135deg, #ffedd5 0%, #fdbb74 100%) !important;
+            border: 3px solid #f97316 !important;
+            box-shadow: 0 12px 32px rgba(249, 115, 22, 0.3) !important;
+        }
+
+        /* CARD DECORATION ELEMENT */
+        .student-profile {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+        }
+        .student-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            max-width: 70%;
+        }
+        .student-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+        .student-nisn-tag {
+            font-size: 0.8rem;
+            color: #475569;
+            font-weight: 700;
+        }
+        
+        /* BADGE KELULUSAN / PERINGKAT */
+        .badge-rank {
+            padding: 8px 12px;
+            border-radius: 14px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+        .badge-gold { background: #10b981; color: white; }
+        .badge-silver { background: #2563eb; color: white; }
+        .badge-bronze { background: #ea580c; color: white; }
+        .badge-normal { background: #64748b; color: white; }
+
+        /* ANTI-NABRAK LAYOUT VERTICAL (SCORE ROW) */
+        .score-row-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 14px 16px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .score-left-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+            max-width: 70%;
+        }
+        .subject-name {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #1e293b;
+        }
+        .tag-predicate {
+            width: auto; /* Dinamis & Fleksibel penuh */
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+        }
+        .tag-baik { background: #d1fae5; color: #065f46; }
+        .tag-memadai { background: #dbeafe; color: #1e40af; }
+        .tag-kurang { background: #fef3c7; color: #92400e; }
+
+        .score-big-number {
+            font-size: 24px;
+            font-weight: 900;
+            color: #0f172a;
+            text-align: right;
+        }
+
+        /* CARD FOOTER INFO */
+        .card-footer-summary {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(0, 0, 0, 0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        /* NOT FOUND STATUS */
+        .not-found-card {
+            text-align: center;
+            padding: 30px 20px;
+            color: #64748b;
+        }
+        .not-found-card i {
+            font-size: 2.8rem;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+        .not-found-card p {
+            font-size: 0.9rem;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-mobile">
+        
+        <!-- HEADER UTAMA APLIKASI -->
+        <div class="app-header">
+            <h1>SD NEGERI KARANGANYAR</h1>
+            <p>Hasil Tes Kemampuan Akademik 2026</p>
+        </div>
+
+        <!-- ================= LAMAN 1: HOME (REKAPITULASI) ================= -->
+        <div id="page-home" class="page">
+            <!-- Panel Nilai Rata-rata Kelas -->
+            <div class="m3-glass">
+                <div class="section-title">
+                    <i class="fa-solid fa-calculator" style="color: #2563eb;"></i> Rata-Rata Kelas
+                </div>
+                <div class="grid-stats">
+                    <div class="stat-box">
+                        <div class="label">Matematika</div>
+                        <div class="value" id="avg-mat">-</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="label">Bahasa Indonesia</div>
+                        <div class="value" id="avg-ind">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Grafik Persentase Predikat -->
+            <div class="m3-glass">
+                <div class="section-title">
+                    <i class="fa-solid fa-chart-bar" style="color: #10b981;"></i> Distribusi Predikat Nilai
+                </div>
+                <div class="chart-container">
+                    <!-- Grafik Matematika -->
+                    <div class="subject-block">
+                        <h4>MATEMATIKA</h4>
+                        <div class="bar-group">
+                            <div class="bar-item">
+                                <div class="bar-label"><span>Baik</span><span id="mat-baik-pct">0%</span></div>
+                                <div class="bar-track"><div id="mat-baik-bar" class="bar-fill bg-baik"></div></div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label"><span>Memadai</span><span id="mat-memadai-pct">0%</span></div>
+                                <div class="bar-track"><div id="mat-memadai-bar" class="bar-fill bg-memadai"></div></div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label"><span>Kurang</span><span id="mat-kurang-pct">0%</span></div>
+                                <div class="bar-track"><div id="mat-kurang-bar" class="bar-fill bg-kurang"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <hr style="border: none; border-top: 1px solid rgba(0,0,0,0.06); margin: 6px 0;">
+
+                    <!-- Grafik Bahasa Indonesia -->
+                    <div class="subject-block">
+                        <h4>BAHASA INDONESIA</h4>
+                        <div class="bar-group">
+                            <div class="bar-item">
+                                <div class="bar-label"><span>Baik</span><span id="ind-baik-pct">0%</span></div>
+                                <div class="bar-track"><div id="ind-baik-bar" class="bar-fill bg-baik"></div></div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label"><span>Memadai</span><span id="ind-memadai-pct">0%</span></div>
+                                <div class="bar-track"><div id="ind-memadai-bar" class="bar-fill bg-memadai"></div></div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label"><span>Kurang</span><span id="ind-kurang-pct">0%</span></div>
+                                <div class="bar-track"><div id="ind-kurang-bar" class="bar-fill bg-kurang"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LAMAN 2: NILAIKU (PENCARIAN DEFAULT) ================= -->
+        <div id="page-nilaiku" class="page active">
+            <!-- Box Input Pencarian -->
+            <div class="m3-glass search-box">
+                <div class="section-title" style="margin-bottom: 2px;">
+                    <i class="fa-solid fa-envelope-open-text" style="color: #2563eb;"></i> Cek Nilai Pribadi
+                </div>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-fingerprint"></i>
+                    <input type="number" id="nisn-input" class="input-nisn" placeholder="Masukkan 10 digit NISN" pattern="\d*">
+                </div>
+                <button class="btn-search" onclick="processSearch()">
+                    <i class="fa-solid fa-box-open"></i> Buka Amplop Nilai
+                </button>
+            </div>
+
+            <!-- Efek Spinner Loading -->
+            <div id="loading-area" class="loading-container m3-glass">
+                <div class="spinner"></div>
+                <div class="loading-text">Membuka Dokumen Rahasia Nilai...</div>
+            </div>
+
+            <!-- Wadah Tampilan Kartu Hasil -->
+            <div id="result-area" class="result-wrapper"></div>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-navbar">
+        <div class="nav-item" id="nav-home" onclick="switchPage('home')">
+            <i class="fa-solid fa-chart-simple"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item active" id="nav-nilaiku" onclick="switchPage('nilaiku')">
+            <i class="fa-solid fa-address-card"></i>
+            <span>Nilaiku</span>
+        </div>
+    </nav>
+
+    <!-- LOGIKA DATA & ENGINE JAVASCRIPT -->
+    <script>
+        // DATA LENGKAP 35 SISWA EKSTRAKSI 100% AKURAT DARI DOKUMEN PDF DKHTKA
+        const rawStudentsData = [
+            { no: 1, nisn: "3149918891", nama: "NABILLA AULIA ZAHRO", mat: 53.33, matPred: "Memadai", ind: 80.00, indPred: "Baik" },
+            { no: 2, nisn: "0147131421", nama: "FINA MAULIDA", mat: 50.00, matPred: "Memadai", ind: 40.00, indPred: "Kurang" },
+            { no: 3, nisn: "0145358572", nama: "KHALLA ALFIATAL KHUSNA", mat: 23.33, matPred: "Kurang", ind: 53.33, indPred: "Memadai" },
+            { no: 4, nisn: "0147312862", nama: "MUHAMMAD ALI RIDWAN", mat: 40.00, matPred: "Memadai", ind: 36.67, indPred: "Kurang" },
+            { no: 5, nisn: "0148257881", nama: "MUHAMMAD ZAENAL ABIDIN", mat: 53.33, matPred: "Memadai", ind: 60.00, indPred: "Memadai" },
+            { no: 6, nisn: "0143162937", nama: "ANINDITA AULIA RAMADHANI", mat: 46.67, matPred: "Memadai", ind: 90.00, indPred: "Baik" },
+            { no: 7, nisn: "0135489671", nama: "MUHAMAD BAGAS MAULANA", mat: 46.67, matPred: "Memadai", ind: 43.33, indPred: "Kurang" },
+            { no: 8, nisn: "0147402115", nama: "DZAWI AQILA SYAFA'AH", mat: 40.00, matPred: "Memadai", ind: 70.00, indPred: "Memadai" },
+            { no: 9, nisn: "0146881547", nama: "AHMAD SUKRON MA'MUN", mat: 43.33, matPred: "Memadai", ind: 40.00, indPred: "Kurang" },
+            { no: 10, nisn: "0141156322", nama: "AHMAD RAKHA RIZQULLAH", mat: 53.33, matPred: "Memadai", ind: 56.67, indPred: "Memadai" },
+            { no: 11, nisn: "0146678025", nama: "JELITA INTAN SARI", mat: 56.67, matPred: "Baik", ind: 66.67, indPred: "Memadai" },
+            { no: 12, nisn: "0141607986", nama: "MUHAMMAD AHZA SYAHMI ASHODIQI", mat: 70.00, matPred: "Baik", ind: 93.33, indPred: "Baik" },
+            { no: 13, nisn: "0137474444", nama: "MUHAMMAD ULIL ALBAB", mat: 46.67, matPred: "Memadai", ind: 73.33, indPred: "Memadai" },
+            { no: 14, nisn: "0145421448", nama: "MUHAMMAD MAULANA FEBRIYANTO", mat: 36.67, matPred: "Memadai", ind: 40.00, indPred: "Kurang" },
+            { no: 15, nisn: "0136017641", nama: "MUHAMMAD ALVINO FAHRIZA", mat: 30.00, matPred: "Kurang", ind: 36.67, indPred: "Kurang" },
+            { no: 16, nisn: "0127218842", nama: "NOR SHIFA", mat: 36.67, matPred: "Memadai", ind: 66.67, indPred: "Memadai" },
+            { no: 17, nisn: "0144111734", nama: "LAILATUS SANIYAH", mat: 50.00, matPred: "Memadai", ind: 76.67, indPred: "Baik" },
+            { no: 18, nisn: "3137403680", nama: "AHMAD ARJU AL-MUBAROK", mat: 40.00, matPred: "Memadai", ind: 63.33, indPred: "Memadai" },
+            { no: 19, nisn: "0124807061", nama: "MUHAMMAD KHOIRUN NIZAR", mat: 26.67, matPred: "Kurang", ind: 30.00, indPred: "Kurang" },
+            { no: 20, nisn: "0149031955", nama: "NAJWA AQILA RAMADHANI", mat: 60.00, matPred: "Baik", ind: 76.67, indPred: "Baik" },
+            { no: 21, nisn: "0141950502", nama: "MUHAMMAD ELVARA GABRIEL", mat: 43.33, matPred: "Memadai", ind: 40.00, indPred: "Kurang" },
+            { no: 22, nisn: "3144882414", nama: "MUHAMAD ERLANGGA SAPUTRA", mat: 26.67, matPred: "Kurang", ind: 36.67, indPred: "Kurang" },
+            { no: 23, nisn: "0142655328", nama: "MUTIYA HAFIDZOH NUR", mat: 40.00, matPred: "Memadai", ind: 23.33, indPred: "Kurang" },
+            { no: 24, nisn: "0144092213", nama: "AHMAD CHABIB GUFRON", mat: 16.67, matPred: "Kurang", ind: 53.33, indPred: "Memadai" },
+            { no: 25, nisn: "0143257126", nama: "NADIYA MAULIDA HUSNA", mat: 53.33, matPred: "Memadai", ind: 70.00, indPred: "Memadai" },
+            { no: 26, nisn: "0143247156", nama: "MUHAMMAD ALVARO GAVRIEL", mat: 33.33, matPred: "Memadai", ind: 43.33, indPred: "Kurang" },
+            { no: 27, nisn: "3144651221", nama: "MAULANA SYAFA ADYTIA", mat: 20.00, matPred: "Kurang", ind: 33.33, indPred: "Kurang" },
+            { no: 28, nisn: "0144265410", nama: "ASTI SOPIARANI", mat: 46.67, matPred: "Memadai", ind: 56.67, indPred: "Memadai" },
+            { no: 29, nisn: "0134778950", nama: "ALISHA KHAIRA WILDA", mat: 63.33, matPred: "Baik", ind: 66.67, indPred: "Memadai" },
+            { no: 30, nisn: "0135248490", nama: "MUHAMAD RIFQI RAMADHAN", mat: 26.67, matPred: "Kurang", ind: 33.33, indPred: "Kurang" },
+            { no: 31, nisn: "0147019970", nama: "MUHAMMAD BAGAS SETIAWAN", mat: 26.67, matPred: "Kurang", ind: 26.67, indPred: "Kurang" },
+            { no: 32, nisn: "0148852241", nama: "MUHAMAD RAYHAN RAFAEL", mat: 46.67, matPred: "Memadai", ind: 70.00, indPred: "Memadai" },
+            { no: 33, nisn: "0136385568", nama: "MUHAMMAD REHAN OKTA WIJAYA", mat: 26.67, matPred: "Kurang", ind: 50.00, indPred: "Memadai" },
+            { no: 34, nisn: "0148378914", nama: "IZZATIN NAFISA", mat: 60.00, matPred: "Baik", ind: 76.67, indPred: "Baik" },
+            { no: 35, nisn: "0145213596", nama: "BILQIS NUR VIZZA YUNIANTI", mat: 50.00, matPred: "Memadai", ind: 66.67, indPred: "Memadai" }
+        ];
+
+        // SISTEM PERINGKAT OTOMATIS BERDASARKAN RATA-RATA KOMBINASI
+        const processedStudents = rawStudentsData.map(student => {
+            const average = (student.mat + student.ind) / 2;
+            return { ...student, avg: parseFloat(average.toFixed(2)) };
+        });
+
+        // Urutkan secara Descending (Tertinggi ke Terendah)
+        processedStudents.sort((a, b) => b.avg - a.avg);
+
+        // Tetapkan Variabel Rank Otomatis 1-35
+        processedStudents.forEach((student, index) => {
+            student.rank = index + 1;
+        });
+
+        // ENGINE NAVIGASI LAMAN HANDLER
+        function switchPage(pageName) {
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+            if (pageName === 'home') {
+                document.getElementById('page-home').classList.add('active');
+                document.getElementById('nav-home').classList.add('active');
+                calculateClassStatistics(); 
+            } else if (pageName === 'nilaiku') {
+                document.getElementById('page-nilaiku').classList.add('active');
+                document.getElementById('nav-nilaiku').classList.add('active');
+            }
+        }
+
+        // LOGIKA HITUNG DAN DISTRIBUSI STATISTIK KELAS (ANONIM)
+        function calculateClassStatistics() {
+            const totalSiswa = processedStudents.length;
+            let sumMat = 0, sumInd = 0;
+            let countMatBaik = 0, countMatMemadai = 0, countMatKurang = 0;
+            let countIndBaik = 0, countIndMemadai = 0, countIndKurang = 0;
+
+            processedStudents.forEach(s => {
+                sumMat += s.mat;
+                sumInd += s.ind;
+
+                if(s.matPred === "Baik") countMatBaik++;
+                else if(s.matPred === "Memadai") countMatMemadai++;
+                else if(s.matPred === "Kurang") countMatKurang++;
+
+                if(s.indPred === "Baik") countIndBaik++;
+                else if(s.indPred === "Memadai") countIndMemadai++;
+                else if(s.indPred === "Kurang") countIndKurang++;
+            });
+
+            document.getElementById('avg-mat').innerText = (sumMat / totalSiswa).toFixed(2);
+            document.getElementById('avg-ind').innerText = (sumInd / totalSiswa).toFixed(2);
+
+            const matBaikPct = Math.round((countMatBaik / totalSiswa) * 100);
+            const matMemadaiPct = Math.round((countMatMemadai / totalSiswa) * 100);
+            const matKurangPct = Math.round((countMatKurang / totalSiswa) * 100);
+
+            const indBaikPct = Math.round((countIndBaik / totalSiswa) * 100);
+            const indMemadaiPct = Math.round((countIndMemadai / totalSiswa) * 100);
+            const indKurangPct = Math.round((countIndKurang / totalSiswa) * 100);
+
+            setTimeout(() => {
+                document.getElementById('mat-baik-pct').innerText = matBaikPct + '%';
+                document.getElementById('mat-baik-bar').style.width = matBaikPct + '%';
+                document.getElementById('mat-memadai-pct').innerText = matMemadaiPct + '%';
+                document.getElementById('mat-memadai-bar').style.width = matMemadaiPct + '%';
+                document.getElementById('mat-kurang-pct').innerText = matKurangPct + '%';
+                document.getElementById('mat-kurang-bar').style.width = matKurangPct + '%';
+
+                document.getElementById('ind-baik-pct').innerText = indBaikPct + '%';
+                document.getElementById('ind-baik-bar').style.width = indBaikPct + '%';
+                document.getElementById('ind-memadai-pct').innerText = indMemadaiPct + '%';
+                document.getElementById('ind-memadai-bar').style.width = indMemadaiPct + '%';
+                document.getElementById('ind-kurang-pct').innerText = indKurangPct + '%';
+                document.getElementById('ind-kurang-bar').style.width = indKurangPct + '%';
+            }, 100);
+        }
+
+        // LOGIKA PENCARIAN REAL-TIME & EFFEK LOADING SPINNER DRAMATIS
+        function processSearch() {
+            const inputVal = document.getElementById('nisn-input').value.trim();
+            const loadingArea = document.getElementById('loading-area');
+            const resultArea = document.getElementById('result-area');
+
+            if (inputVal === "") {
+                alert("Silakan ketik nomor NISN Anda terlebih dahulu!");
+                return;
+            }
+
+            resultArea.style.display = "none";
+            loadingArea.style.display = "flex";
+
+            // Pencocokan NISN real-time menggunakan .filter() dan .includes()
+            const matchStudents = processedStudents.filter(s => 
+                s.nisn.toUpperCase().includes(inputVal.toUpperCase())
+            );
+
+            // Jeda waktu dramatis 1.2 detik untuk membangun excitement positif
+            setTimeout(() => {
+                loadingArea.style.display = "none";
+                renderResultCard(matchStudents);
+            }, 1200);
+        }
+
+        // RENDERING KARTU INDIVIDU DENGAN ATURAN WARNA JUARA & ANTI-NABRAK LAYOUT
+        function renderResultCard(results) {
+            const resultArea = document.getElementById('result-area');
+            resultArea.innerHTML = ""; 
+
+            if (results.length === 0) {
+                resultArea.innerHTML = `
+                    <div class="m3-glass not-found-card result-card">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <p>Data tidak ditemukan.<br>Pastikan 10 digit nomor NISN sudah dimasukkan dengan benar.</p>
+                    </div>
+                `;
+            } else {
+                results.forEach(student => {
+                    let cardSkin = "m3-glass"; 
+                    let badgeClass = "badge-normal";
+                    let badgeIcon = `<i class="fa-solid fa-graduation-cap"></i> Rank ${student.rank}`;
+
+                    // Pemisahan Visual Berdasarkan Peringkat Kelas
+                    if (student.rank === 1) {
+                        cardSkin = "m3-glass rank-gold";
+                        badgeClass = "badge-gold";
+                        badgeIcon = `<i class="fa-solid fa-trophy"></i> Juara 1`;
+                    } else if (student.rank === 2) {
+                        cardSkin = "m3-glass rank-silver";
+                        badgeClass = "badge-silver";
+                        badgeIcon = `<i class="fa-solid fa-medal"></i> Juara 2`;
+                    } else if (student.rank === 3) {
+                        cardSkin = "m3-glass rank-bronze";
+                        badgeClass = "badge-bronze";
+                        badgeIcon = `<i class="fa-solid fa-medal"></i> Juara 3`;
+                    }
+
+                    const matTagStyle = student.matPred === "Baik" ? "tag-baik" : (student.matPred === "Memadai" ? "tag-memadai" : "tag-kurang");
+                    const indTagStyle = student.indPred === "Baik" ? "tag-baik" : (student.indPred === "Memadai" ? "tag-memadai" : "tag-kurang");
+
+                    const cardHTML = `
+                        <div class="${cardSkin} result-card">
+                            <div class="student-profile">
+                                <div class="student-info">
+                                    <span class="student-name">${student.nama}</span>
+                                    <span class="student-nisn-tag">NISN: ${student.nisn}</span>
+                                </div>
+                                <div class="badge-rank ${badgeClass}">
+                                    ${badgeIcon}
+                                </div>
+                            </div>
+
+                            <!-- Baris Nilai Matematika (Anti-Nabrak) -->
+                            <div class="score-row-box">
+                                <div class="score-left-meta">
+                                    <span class="subject-name">Matematika</span>
+                                    <span class="tag-predicate ${matTagStyle}">${student.matPred}</span>
+                                </div>
+                                <div class="score-big-number">${student.mat.toFixed(2)}</div>
+                            </div>
+
+                            <!-- Baris Nilai Bahasa Indonesia (Anti-Nabrak) -->
+                            <div class="score-row-box">
+                                <div class="score-left-meta">
+                                    <span class="subject-name">Bahasa Indonesia</span>
+                                    <span class="tag-predicate ${indTagStyle}">${student.indPred}</span>
+                                </div>
+                                <div class="score-big-number">${student.ind.toFixed(2)}</div>
+                            </div>
+
+                            <div class="card-footer-summary">
+                                <span>Rata-Rata Kombinasi:</span>
+                                <span style="color: #2563eb; font-size: 1.1rem; font-weight: 900;">${student.avg.toFixed(2)}</span>
+                            </div>
+                        </div>
+                    `;
+                    resultArea.innerHTML += cardHTML;
+                });
+            }
+
+            resultArea.style.display = "block";
+        }
+    </script>
+</body>
+</html>
